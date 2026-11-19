@@ -5,7 +5,7 @@ on:
     types:
       - published
 
-# Publishing uses external marketplace tokens only; no write access to the repo.
+# No write access to the repo; the publish job adds an OIDC token for trusted publishing.
 permissions:
   contents: read
 
@@ -18,8 +18,12 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     # Optional deploy gate: add required reviewers to the "release" environment
-    # in repo settings to require manual approval before publishing.
+    # in repo settings to require manual approval before publishing. The trusted
+    # publishing policies on both registries name this environment, workflow and repo.
     environment: release
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -32,16 +36,12 @@ jobs:
       # Bundled extension: build a single VSIX with --no-dependencies (vsce
       # cannot walk pnpm's node_modules, and esbuild already inlines every
       # dependency), then publish that same artifact to both registries.
+      # pnpm 12's pnpx runs local bins only; dlx fetches the pinned CLIs.
       - name: Package extension
-        run: pnpx @vscode/vsce package --no-dependencies --out sundial.vsix
+        run: pnpm dlx @vscode/vsce@4.1.0 package --no-dependencies --out sundial.vsix
+      # Trusted publishing exchanges the job's OIDC token for a short-lived registry
+      # token; neither command falls back to a stored access token.
       - name: Publish to Open VSX Registry
-        uses: HaaLeo/publish-vscode-extension@ca5561daa085dee804bf9f37fe0165785a9b14db # v2
-        with:
-          pat: ${{ secrets.OPEN_VSX_TOKEN }}
-          extensionFile: sundial.vsix
+        run: pnpm dlx ovsx@1.3.0 publish sundial.vsix --trusted-publishing
       - name: Publish to Visual Studio Marketplace
-        uses: HaaLeo/publish-vscode-extension@ca5561daa085dee804bf9f37fe0165785a9b14db # v2
-        with:
-          pat: ${{ secrets.VS_MARKETPLACE_TOKEN }}
-          registryUrl: https://marketplace.visualstudio.com
-          extensionFile: sundial.vsix
+        run: pnpm dlx @vscode/vsce@4.1.0 publish --oidc --packagePath sundial.vsix

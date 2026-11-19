@@ -236,26 +236,21 @@ smallest possible size to increase the load time in VS Code _for you_.
 
 ### Deployment
 
-We use `release-it` to create a new release. This will automatically create a tag, release
-and new changelog for us.
+We use `release-it` to create a new release. This will automatically create a tag, a draft
+GitHub release and a new changelog for us.
 
 ```
 pnpm run release -- --help
 ```
 
-Sundial is deployed on VS Code Marketplace and Open VSX.
-
-- VS Code Marketplace:
-  - `  pnpx @vscode/vsce publish --no-dependencies -p $VSCE_PAT`
-- Open VSX:
-  - `pnpx @vscode/vsce package --no-dependencies`
-  - `  pnpx ovsx publish *.vsix -p $OPENVSX_ACCESS_TOKEN`
+Publishing the draft release runs `.github/workflows/release.yml`. It packages one VSIX and
+publishes it to the VS Code Marketplace and Open VSX with trusted publishing (OIDC), so no
+access tokens are stored. Both registries hold a trusted publishing policy for this repository,
+the `release.yml` workflow and the `release` environment; renaming any of them breaks publishing.
 
 > `--no-dependencies` is required: Sundial is bundled with esbuild, so vsce must not
 > collect `node_modules`. This also lets us use pnpm despite
 > [vsce#421](https://github.com/microsoft/vscode-vsce/issues/421).
-
-> Get token from here: https://dev.azure.com/muuvmuuv/_usersSettings/tokens
 
 #### Pre-release
 
@@ -264,8 +259,11 @@ The version must be without pre-release identifier, because VS Code Marketplace 
 allow those.
 
 ```
-pnpx @vscode/vsce publish --no-dependencies --pre-release --no-git-tag-version --no-update-package-json <pre_release_version>
+pnpm dlx @vscode/vsce@4.1.0 publish --no-dependencies --pre-release --no-git-tag-version --no-update-package-json <pre_release_version>
 ```
+
+> This manual publish needs a Marketplace PAT. Azure DevOps retires global PATs on
+> 2026-12-01, so after that pre-releases have to go through the release workflow as well.
 
 ### Commits
 

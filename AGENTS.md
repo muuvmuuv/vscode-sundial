@@ -46,7 +46,8 @@ Use **proto** for Node version management. The version is pinned in `.prototools
 ### Releasing
 
 - `pnpm run release` - Uses release-it to create tags, releases, and changelog
-- Extension is published to both VS Code Marketplace (`vsce publish`) and Open VSX
+- Publishing the draft GitHub release runs `.github/workflows/release.yml`, which publishes to the VS Code Marketplace (`vsce publish --oidc`) and Open VSX (`ovsx publish --trusted-publishing`) via trusted publishing, without stored tokens
+- Run vsce/ovsx with `pnpm dlx` (pinned version): under pnpm 12, `pnpx` only runs local bins
 - Follows conventional commits specification (validated via commitlint)
 
 ## Architecture
