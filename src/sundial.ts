@@ -58,7 +58,7 @@ export class Sundial {
 	 * Enable the automation and checks.
 	 */
 	enableExtension(): void {
-		log('Enabling Sundial')
+		log.info('Enabling Sundial')
 
 		Sundial.extensionContext.globalState.update(STATE_ENABLED, true)
 		this.updateStatusBarIcon(true)
@@ -70,7 +70,7 @@ export class Sundial {
 	 * Disable the extension automation and checks.
 	 */
 	disableExtension(): void {
-		log('Disabling Sundial')
+		log.info('Disabling Sundial')
 		Sundial.extensionContext.globalState.update(STATE_ENABLED, false)
 		this.updateStatusBarIcon(false)
 		this.stopAutomation()
@@ -88,17 +88,17 @@ export class Sundial {
 
 		const { sundial } = getConfig()
 		if (sundial.interval === 0) {
-			log('Automation disabled (interval is 0)')
+			log.info('Automation disabled (interval is 0)')
 			return
 		}
 
 		const interval = 1000 * 60 * sundial.interval
 		this.checkInterval = setInterval(() => {
-			log('Run autocheck')
+			log.debug('Run autocheck')
 			void this.check()
 		}, interval)
 
-		log('Automation started')
+		log.debug('Automation started')
 	}
 
 	/**
@@ -108,7 +108,7 @@ export class Sundial {
 		if (this.checkInterval) {
 			clearInterval(this.checkInterval)
 			this.checkInterval = null
-			log('Automation stopped')
+			log.debug('Automation stopped')
 		}
 	}
 
@@ -120,19 +120,19 @@ export class Sundial {
 			return // disabled or already running
 		}
 
-		log('Check initialized')
+		log.debug('Check initialized')
 
 		this.isRunning = true
 		this.stopAutomation()
 
 		const currentTimeName = await this.getCurrentTime()
-		log(`Current time is ${currentTimeName}`)
+		log.debug(`Current time is ${currentTimeName}`)
 
 		if (currentTimeName === TimeName.Day) {
-			log('Applying day')
+			log.info('Applying day')
 			changeToDay()
 		} else {
-			log('Applying night')
+			log.info('Applying night')
 			changeToNight()
 		}
 
@@ -199,12 +199,12 @@ export class Sundial {
 			this.evaluateTides(tides)
 
 		if (nowIsAfterSunrise && nowIsBeforeSunset) {
-			log('It is', TimeName.Day)
+			log.debug('It is', TimeName.Day)
 			return TimeName.Day
 		}
 
 		if (nowIsBeforeSunrise || nowIsAfterSunset) {
-			log('It is', TimeName.Night)
+			log.debug('It is', TimeName.Night)
 			return TimeName.Night
 		}
 
@@ -218,16 +218,16 @@ export class Sundial {
 		const { sundial } = getConfig()
 
 		if (sundial.latitude && sundial.longitude) {
-			log('Will use your latitude and longitude')
+			log.debug('Will use your latitude and longitude')
 			return getLatLong()
 		}
 
 		if (sundial.autoLocale) {
-			log('Will now try to detect your location')
+			log.debug('Will now try to detect your location')
 			return await getAutoLocale()
 		}
 
-		log('Will use your time settings')
+		log.debug('Will use your time settings')
 
 		return {
 			sunrise: parse(sundial.sunrise, 'HH:mm', new Date()),
@@ -244,11 +244,11 @@ export class Sundial {
 		let { sunrise, sunset } = tides
 		if (sundial.dayVariable) {
 			sunrise = addMinutes(sunrise, sundial.dayVariable)
-			log(`Adjusted ${sundial.dayVariable} minutes from day`)
+			log.debug(`Adjusted ${sundial.dayVariable} minutes from day`)
 		}
 		if (sundial.nightVariable) {
 			sunset = addMinutes(sunset, sundial.nightVariable)
-			log(`Adjusted ${sundial.nightVariable} minutes from night`)
+			log.debug(`Adjusted ${sundial.nightVariable} minutes from night`)
 		}
 
 		const now = Date.now()
@@ -258,13 +258,13 @@ export class Sundial {
 		const nowIsBeforeSunset = isBefore(now, sunset)
 		const nowIsAfterSunset = isAfter(now, sunset)
 
-		log('Now:', now)
-		log('Sunrise:', sunrise)
-		log('Sunset:', sunset)
-		log('nowIsBeforeSunrise:', nowIsBeforeSunrise)
-		log('nowIsAfterSunrise:', nowIsAfterSunrise)
-		log('nowIsBeforeSunset:', nowIsBeforeSunset)
-		log('nowIsAfterSunset:', nowIsAfterSunset)
+		log.debug('Now:', now)
+		log.debug('Sunrise:', sunrise)
+		log.debug('Sunset:', sunset)
+		log.debug('nowIsBeforeSunrise:', nowIsBeforeSunrise)
+		log.debug('nowIsAfterSunrise:', nowIsAfterSunrise)
+		log.debug('nowIsBeforeSunset:', nowIsBeforeSunset)
+		log.debug('nowIsAfterSunset:', nowIsAfterSunset)
 
 		return {
 			nowIsBeforeSunrise,

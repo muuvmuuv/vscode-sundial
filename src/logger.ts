@@ -1,9 +1,4 @@
 import { window } from 'vscode'
 
-type AllowedTypes = string | number | boolean | Date
-
-export const outputChannel = window.createOutputChannel('Sundial')
-
-export function log(...messages: AllowedTypes[]) {
-	outputChannel.appendLine(messages.join(' '))
-}
+/** Sundial's log in the Output panel; per-check details show at log level Debug. */
+export const log = window.createOutputChannel('Sundial', { log: true })

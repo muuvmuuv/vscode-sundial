@@ -3,7 +3,6 @@
 	"workbench.settings.useSplitJSON": false,
 	"workbench.preferredDarkColorTheme": "Dark+",
 	"workbench.preferredLightColorTheme": "Light+",
-	"sundial.debug": 3,
 	"sundial.autoLocale": true,
 	"sundial.latitude": "",
 	"sundial.longitude": "",

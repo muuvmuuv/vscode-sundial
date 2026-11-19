@@ -81,7 +81,8 @@ banner below:
 | Sundial: Disable extension        | Disables extension.                         |
 
 > Note: Whenever you use one of the theme switching commands, Sundial will disable its
-> automatic checks.
+> automatic checks. The same happens when you pick a theme other than your preferred day/night
+> themes by hand, so Sundial does not switch it back.
 
 ## Settings
 

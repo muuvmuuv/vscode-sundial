@@ -6,8 +6,8 @@ import {
 	workspace,
 } from 'vscode'
 
-import { invalidateConfigCache, TimeName } from './editor'
-import { outputChannel } from './logger'
+import { getConfig, invalidateConfigCache, isManualTheme, TimeName } from './editor'
+import { log } from './logger'
 import { Sundial } from './sundial'
 
 const sundial = new Sundial() // Hi!
@@ -24,13 +24,21 @@ function configChanged(event: ConfigurationChangeEvent) {
 	) {
 		invalidateConfigCache()
 		sundial.enableExtension()
+	} else if (
+		event.affectsConfiguration('workbench.colorTheme') &&
+		sundial.enabled &&
+		isManualTheme(getConfig(true).workbench)
+	) {
+		// keep the picked theme instead of switching back at the next check
+		log.info('Theme picked by hand, pausing automation')
+		sundial.disableExtension()
 	}
 }
 
 export function activate(context: ExtensionContext): void {
 	Sundial.extensionContext = context
 
-	outputChannel.clear()
+	log.clear()
 
 	sundial.createStatusBarIcon()
 
@@ -58,5 +66,5 @@ export function activate(context: ExtensionContext): void {
 export function deactivate(): void {
 	// stop only: disableExtension() would persist "disabled" across updates and reloads
 	sundial.stopAutomation()
-	outputChannel.dispose()
+	log.dispose()
 }

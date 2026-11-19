@@ -91,7 +91,8 @@ The extension checks settings in this order (first match wins):
 
 ### Key Behaviors
 
-- **Automation disable**: Using any manual command (toggle, switch to day/night) disables automatic checks until settings change or extension is re-enabled
+- **Automation disable**: Using any manual command (toggle, switch to day/night), or picking a theme other than the preferred light/dark ones by hand (`isManualTheme`, via the `workbench.colorTheme` config event), disables automatic checks until settings change or extension is re-enabled
+- **Logging**: `log` is a `LogOutputChannel`; state changes log at Info, per-check details at Debug
 - **Interval checking**: Extension checks time every X minutes (configured via `sundial.interval`, default 5 minutes)
 - **Variable offsets**: `sundial.dayVariable` and `sundial.nightVariable` allow shifting theme changes X minutes before/after sunrise/sunset
 - **Event-based checks**: Also checks when window gains focus
