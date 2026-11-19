@@ -18,9 +18,7 @@
 	"chat.agent.enabled": false,
 	"chat.commandCenter.enabled": false,
 	"workbench.enableExperiments": false,
-	"extensions.autoUpdate": false,
-	"update.mode": "none",
-	"telemetry.telemetryLevel": "off",
+	"workbench.startupEditor": "none",
 	"chat.disableAIFeatures": true,
 	"git.enabled": false,
 	"git.autoRepositoryDetection": false
