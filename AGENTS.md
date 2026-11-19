@@ -118,6 +118,7 @@ Uses **esbuild** via `esbuild.js` for fast bundling, following VS Code's recomme
 ## Code Style
 
 - Uses **oxlint** for linting (configured in `.oxlintrc.json`) and **oxfmt** for formatting (defaults; respects `.editorconfig`)
+- Type-aware linting and type checking run inside oxlint on the **tsrs** backend (`typeAware`/`typeCheck` in `.oxlintrc.json`); there is no separate `tsc` step
 - Git hooks via **lefthook** run oxlint + oxfmt on pre-commit
 - **No `.js` extensions** in TypeScript imports (using `moduleResolution: "bundler"`)
 - **ESM throughout** - `package.json` sets `"type": "module"`; the extension bundles to ESM (`dist/extension.js`) and the config files (`esbuild.js`, `.vscode-test.js`) are ESM using `import`/`export` and `import.meta.dirname`
