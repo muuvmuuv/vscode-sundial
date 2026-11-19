@@ -1,8 +1,8 @@
 {
 	"window.autoDetectColorScheme": false,
 	"workbench.settings.useSplitJSON": false,
-	"workbench.preferredDarkColorTheme": "Default Dark+",
-	"workbench.preferredLightColorTheme": "Default Light+",
+	"workbench.preferredDarkColorTheme": "Dark+",
+	"workbench.preferredLightColorTheme": "Light+",
 	"sundial.debug": 3,
 	"sundial.autoLocale": true,
 	"sundial.latitude": "",

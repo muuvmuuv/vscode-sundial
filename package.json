@@ -47,30 +47,25 @@
 		"release": "release-it"
 	},
 	"dependencies": {
-		"date-fns": "^4.1.0",
-		"suncalc": "^2.0.0"
+		"date-fns": "^4.4.0",
+		"suncalc": "^2.1.4"
 	},
 	"devDependencies": {
-		"@commitlint/cli": "^21.0.0",
-		"@commitlint/config-conventional": "^21.0.0",
-		"@release-it/conventional-changelog": "^11.0.0",
+		"@commitlint/cli": "^21.2.4",
+		"@commitlint/config-conventional": "^21.2.4",
+		"@release-it/conventional-changelog": "^12.0.2",
 		"@types/mocha": "^10.0.10",
 		"@types/node": "22.x",
-		"@types/vscode": "^1.118.0",
+		"@types/vscode": "~1.118.0",
 		"@vscode/test-cli": "^0.0.15",
-		"@vscode/test-electron": "^3.0.0",
-		"esbuild": "^0.28.0",
-		"lefthook": "^2.0.16",
-		"mocha": "^11.7.5",
-		"oxfmt": "^0.57.0",
-		"oxlint": "^1.64.0",
-		"oxlint-tsgolint": "^0.24.0",
-		"release-it": "^20.0.1"
-	},
-	"overrides": {
-		"diff": "^8.0.3",
-		"glob": "^13.0.0",
-		"serialize-javascript": "^7.0.4"
+		"@vscode/test-electron": "^3.1.0",
+		"esbuild": "^0.28.2",
+		"lefthook": "^2.2.2",
+		"mocha": "^12.0.3",
+		"oxfmt": "^0.78.0",
+		"oxlint": "^1.93.0",
+		"oxlint-tsgolint": "^7.0.2006",
+		"release-it": "^21.1.2"
 	},
 	"commitlint": {
 		"extends": [
@@ -194,6 +189,6 @@
 	"engines": {
 		"vscode": "^1.118.0"
 	},
-	"packageManager": "pnpm@11.10.0",
+	"packageManager": "pnpm@12.20.0",
 	"pricing": "Free"
 }
