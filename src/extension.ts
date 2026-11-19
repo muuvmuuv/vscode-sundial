@@ -32,6 +32,8 @@ export function activate(context: ExtensionContext): void {
 
 	outputChannel.clear()
 
+	sundial.createStatusBarIcon()
+
 	if (sundial.enabled) {
 		sundial.enableExtension()
 	}
@@ -54,6 +56,7 @@ export function activate(context: ExtensionContext): void {
 }
 
 export function deactivate(): void {
-	sundial.disableExtension()
+	// stop only: disableExtension() would persist "disabled" across updates and reloads
+	sundial.stopAutomation()
 	outputChannel.dispose()
 }

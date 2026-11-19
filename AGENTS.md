@@ -95,7 +95,7 @@ The extension checks settings in this order (first match wins):
 - **Interval checking**: Extension checks time every X minutes (configured via `sundial.interval`, default 5 minutes)
 - **Variable offsets**: `sundial.dayVariable` and `sundial.nightVariable` allow shifting theme changes X minutes before/after sunrise/sunset
 - **Event-based checks**: Also checks when window gains focus
-- **Status bar**: Shows `$(color-mode)` icon that toggles theme on click (also disables automation)
+- **Status bar**: Shows `$(color-mode)` icon that toggles theme on click (also disables automation); always created on activation, dimmed while automation is disabled
 
 ### Extension Context
 

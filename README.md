@@ -175,7 +175,8 @@ next coming will be ignored.
 ![Status bar icon](https://raw.githubusercontent.com/muuvmuuv/vscode-sundial/main/assets/status-bar-icon.png)
 
 Sundial will show a status bar icon that will toggle the current theme on click. This will
-also disable all sundial automated checks.
+also disable all sundial automated checks. While they are disabled, the icon is dimmed; run
+`Sundial: Enable extension` to resume them.
 
 ### Examples
 

@@ -3,6 +3,7 @@ import {
 	type ExtensionContext,
 	StatusBarAlignment,
 	type StatusBarItem,
+	ThemeColor,
 	type WorkspaceConfiguration,
 	window,
 } from 'vscode'
@@ -60,12 +61,7 @@ export class Sundial {
 		log('Enabling Sundial')
 
 		Sundial.extensionContext.globalState.update(STATE_ENABLED, true)
-
-		if (!this.statusBarItem) {
-			this.createStatusBarIcon()
-		} else {
-			this.statusBarItem.show()
-		}
+		this.updateStatusBarIcon(true)
 
 		void this.check()
 	}
@@ -76,6 +72,7 @@ export class Sundial {
 	disableExtension(): void {
 		log('Disabling Sundial')
 		Sundial.extensionContext.globalState.update(STATE_ENABLED, false)
+		this.updateStatusBarIcon(false)
 		this.stopAutomation()
 	}
 
@@ -107,7 +104,7 @@ export class Sundial {
 	/**
 	 * Stop the automation interval.
 	 */
-	private stopAutomation(): void {
+	stopAutomation(): void {
 		if (this.checkInterval) {
 			clearInterval(this.checkInterval)
 			this.checkInterval = null
@@ -155,26 +152,41 @@ export class Sundial {
 	}
 
 	/**
-	 * Set the status bar icon to toggle the theme.
+	 * Create the status bar icon that toggles the theme. Shown on every
+	 * activation, also while automation is disabled.
 	 */
-	private createStatusBarIcon(): void {
+	createStatusBarIcon(): void {
 		const { sundial } = getConfig()
 
 		this.statusBarItem = window.createStatusBarItem(
 			StatusBarAlignment.Right,
 			sundial.statusBarItemPriority,
 		)
-		this.statusBarItem.accessibilityInformation = {
-			label: 'Toggle day/night theme',
-			role: 'button',
-		}
 		this.statusBarItem.command = 'sundial.toggleDayNightTheme'
 		this.statusBarItem.text = '$(color-mode)'
-		this.statusBarItem.tooltip = 'Toggle day/night theme'
+		this.updateStatusBarIcon(this.enabled)
 
 		Sundial.extensionContext.subscriptions.push(this.statusBarItem)
 
 		this.statusBarItem.show()
+	}
+
+	/**
+	 * Show on the status bar icon whether automation runs: dimmed, with a
+	 * hint on how to resume, while it is disabled.
+	 */
+	private updateStatusBarIcon(enabled: boolean): void {
+		if (!this.statusBarItem) {
+			return
+		}
+
+		const label = enabled
+			? 'Toggle day/night theme'
+			: 'Toggle day/night theme (automation paused, run "Sundial: Enable extension" to resume)'
+
+		this.statusBarItem.color = enabled ? undefined : new ThemeColor('disabledForeground')
+		this.statusBarItem.tooltip = label
+		this.statusBarItem.accessibilityInformation = { label, role: 'button' }
 	}
 
 	/**
